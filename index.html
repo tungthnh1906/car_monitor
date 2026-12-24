@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Monitoring System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>CAR<span>MONITOR</span></h1>
+        <p>HỆ THỐNG GIÁM SÁT SIÊU XE THỜI GIAN THỰC</p>
+    </div>
+    <div class="live-status">
+        <span class="live-dot"></span> <span id="live-text" role="status">ĐANG KẾT NỐI</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="overview">
+        <div>
+            <p class="eyebrow">MONITORING CENTER</p>
+            <h2>Vehicle Dashboard</h2>
+            <p class="muted">Theo dõi trạng thái và dữ liệu cảm biến của các phương tiện.</p>
+        </div>
+        <div class="overview-number">
+            <strong id="online-count">0</strong>
+            <span>XE ĐANG KẾT NỐI</span>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Danh sách phương tiện</h2>
+            <span class="muted">Chọn xe để xem chi tiết</span>
+        </div>
+
+        <div class="car-grid">
+
+            <button class="car-card active" data-car="CAR001">
+                <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=900" alt="Ferrari">
+                <div class="car-card-info">
+                    <span>CAR001 / FERRARI</span>
+                    <h3>Ferrari 488 GTB</h3>
+                    <p class="car-speed">-- km/h</p>
+                </div>
+            </button>
+
+            <button class="car-card" data-car="CAR002">
+                <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=900" alt="Lamborghini">
+                <div class="car-card-info">
+                    <span>CAR002 / LAMBORGHINI</span>
+                    <h3>Lamborghini Huracán</h3>
+                    <p class="car-speed">-- km/h</p>
+                </div>
+            </button>
+
+            <button class="car-card" data-car="CAR003">
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900" alt="Mercedes">
+                <div class="car-card-info">
+                    <span>CAR003 / MERCEDES</span>
+                    <h3>Mercedes-AMG GT</h3>
+                    <p class="car-speed">-- km/h</p>
+                </div>
+            </button>
+
+            <button class="car-card" data-car="CAR004">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900" alt="Porsche">
+                <div class="car-card-info">
+                    <span>CAR004 / PORSCHE</span>
+                    <h3>Porsche 911</h3>
+                    <p class="car-speed">-- km/h</p>
+                </div>
+            </button>
+
+        </div>
+    </section>
+
+    <section class="detail-section">
+        <div class="section-heading">
+            <h2>Vehicle Details</h2>
+            <span class="muted">LIVE SENSOR DATA</span>
+        </div>
+
+        <div class="detail-panel">
+
+            <div class="detail-image">
+                <div class="image-label">SELECTED VEHICLE</div>
+                <img id="selected-image"
+                     src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1200"
+                     alt="Selected vehicle">
+                <div class="image-caption">
+                    <span id="selected-brand">FERRARI</span>
+                    <h2 id="selected-name">Ferrari 488 GTB</h2>
+                    <p id="selected-id">CAR001</p>
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <div class="detail-title">
+                    <div>
+                        <p class="eyebrow">VEHICLE INFORMATION</p>
+                        <h2 id="detail-name">Ferrari 488 GTB</h2>
+                    </div>
+                    <span id="connection-status" class="status offline">
+                        OFFLINE
+                    </span>
+                </div>
+
+                <div class="metrics-grid">
+
+                    <div class="metric">
+                        <span>TỐC ĐỘ</span>
+                        <strong><span id="speed">--</span> <small>km/h</small></strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>NHIỆT ĐỘ ĐỘNG CƠ</span>
+                        <strong><span id="temperature">--</span> <small>°C</small></strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>NHIÊN LIỆU</span>
+                        <strong><span id="fuel">--</span> <small>%</small></strong>
+                        <div class="progress"><div id="fuel-bar"></div></div>
+                    </div>
+
+                    <div class="metric">
+                        <span>ÁP SUẤT LỐP</span>
+                        <strong><span id="tire-pressure">--</span> <small>PSI</small></strong>
+                    </div>
+
+                </div>
+
+                <div class="last-update">
+                    Cập nhật gần nhất: <span id="updated-at">Chưa có dữ liệu</span>
+                </div>
+
+                <button id="maintenance-btn" class="primary-btn">
+                    GỬI YÊU CẦU BẢO DƯỠNG QUA TCP
+                </button>
+
+                <p id="maintenance-result" class="result-text"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="rpc-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">REMOTE PROCEDURE CALL</p>
+                <h2>Tính toán hành trình</h2>
+            </div>
+            <span class="muted">CLIENT → SERVER</span>
+        </div>
+
+        <div class="rpc-panel">
+            <div class="rpc-input">
+                <label for="distance">Quãng đường dự kiến (km)</label>
+                <input id="distance" type="number" min="1" max="10000" value="100">
+                <button id="rpc-btn" class="primary-btn">
+                    GỌI RPC VÀ TÍNH TOÁN
+                </button>
+                <p id="rpc-message" class="result-text"></p>
+            </div>
+
+            <div class="rpc-results">
+                <div class="rpc-result">
+                    <span>TỐC ĐỘ TRUNG BÌNH</span>
+                    <strong id="rpc-speed">-- km/h</strong>
+                </div>
+                <div class="rpc-result">
+                    <span>NHIÊN LIỆU DỰ KIẾN</span>
+                    <strong id="rpc-fuel">-- lít</strong>
+                </div>
+                <div class="rpc-result">
+                    <span>THỜI GIAN DI CHUYỂN</span>
+                    <strong id="rpc-time">-- giờ</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="maintenance-section">
+        <div class="section-heading">
+            <h2>Lịch sử bảo dưỡng</h2>
+            <span class="muted">TCP MESSAGES</span>
+        </div>
+        <div id="maintenance-list" class="maintenance-list">
+            Chưa có yêu cầu bảo dưỡng.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    CAR MONITORING SYSTEM · NETWORK PROGRAMMING PROJECT
+</footer>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
